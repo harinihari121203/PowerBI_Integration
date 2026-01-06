@@ -1,0 +1,6 @@
+"measure_name","description","dax_code"
+"Total Entities Created","Total number of entities created in the system","Total Entities Created = COUNTROWS(Entities)"
+"Entities Pending Review","Count of entities currently pending review","Entities Pending Review = CALCULATE(COUNTROWS(Entities), Entities[status] = ""Pending Review"")"
+"Entity Approval Percentage","Percentage of entities approved out of total created","Entity Approval Percentage = DIVIDE(CALCULATE(COUNTROWS(Entities), Entities[status] = ""Approved""), [Total Entities Created], 0)"
+"Average Days to Publish Entity","Average number of days from entity creation to publication","Average Days to Publish Entity = AVERAGEX(FILTER(Entities, NOT(ISBLANK(Entities[published_date]))), DATEDIFF(Entities[created_date], Entities[published_date], DAY))"
+"KYC Mapping Completion Percentage","Percentage of KYC documents successfully mapped to customer entities","KYC Mapping Completion Percentage = DIVIDE(CALCULATE(COUNTROWS(KYCDocuments), KYCDocuments[mapping_status] = ""Mapped""), COUNTROWS(KYCDocuments), 0)"
