@@ -1,0 +1,41 @@
+// Total Entities
+// Counts the total number of entities in the metadata repository
+Total Entities =
+Total Entities = DISTINCTCOUNT(Entities[EntityID])
+
+// Entities Pending Review
+// Counts entities currently awaiting review
+Entities Pending Review =
+Entities Pending Review = CALCULATE(DISTINCTCOUNT(Entities[EntityID]), FILTER(Entities, Entities[Status] = "Pending Review"))
+
+// Entity Approval Rate
+// Calculates the percentage of reviewed entities that are approved
+Entity Approval Rate =
+Entity Approval Rate = 
+VAR ApprovedCount = CALCULATE(DISTINCTCOUNT(Entities[EntityID]), Entities[Status] = "Approved")
+VAR RejectedCount = CALCULATE(DISTINCTCOUNT(Entities[EntityID]), Entities[Status] = "Rejected")
+RETURN DIVIDE(ApprovedCount, ApprovedCount + RejectedCount, 0)
+
+// Average Days to Approve Entities
+// Calculates the average time in days from entity creation to approval
+Average Days to Approve Entities =
+Average Days to Approve Entities = AVERAGEX(
+    FILTER(Entities, Entities[Status] = "Approved" && NOT(ISBLANK(Entities[ApprovalDate]))),
+    DATEDIFF(Entities[CreatedDate], Entities[ApprovalDate], DAY)
+)
+
+// KYC Validation Success Rate
+// Calculates the percentage of KYC documents successfully validated
+KYC Validation Success Rate =
+KYC Validation Success Rate = 
+VAR TotalDocs = COUNTROWS(KycDocuments)
+VAR ValidDocs = CALCULATE(COUNTROWS(KycDocuments), KycDocuments[ValidationStatus] = "Valid")
+RETURN DIVIDE(ValidDocs, TotalDocs, 0)
+
+// Average KYC Processing Time
+// Calculates the average processing time in days for KYC document validation
+Average KYC Processing Time =
+Average KYC Processing Time = AVERAGEX(
+    FILTER(KycDocuments, NOT(ISBLANK(KycDocuments[ValidatedDate]))),
+    DATEDIFF(KycDocuments[UploadDate], KycDocuments[ValidatedDate], DAY)
+)
